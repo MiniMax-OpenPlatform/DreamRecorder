@@ -1,0 +1,44 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Git
+.git/
+.gitignore
+
+# Testing
+.playwright-mcp/
+test_*.py
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Data files (不需要打包到镜像)
+dreams.json
+dreams_*.json
+
+# Node
+node_modules/
+package-lock.json
+
+# Other
+*.log
+.env
+.env.local
+m2.py
+t2a.py
+t2p.py
+README.md

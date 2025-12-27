@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/dreamrecorder/">
+    <title>Dream Recorder - 梦境记录器</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <audio id="bgm" src="梦幻背景.wav" loop preload="auto" style="display: none;"></audio>
+    <div id="particle-container"></div>
+
+    <div id="app">
+        <div id="api-key-screen" class="screen active">
+            <div class="center-content">
+                <h1 class="main-title">Dream Recorder</h1>
+                <p class="subtitle">梦境记录</p>
+                <div class="input-group">
+                    <label for="api-key">请输入您的 API Key</label>
+                    <input type="password" id="api-key">
+                    <button id="submit-key" class="btn-primary">开始梦境之旅</button>
+                </div>
+                <p class="info-text">您的 API Key 将安全存储在本地会话中</p>
+            </div>
+        </div>
+
+        <div id="main-screen" class="screen">
+            <div class="sidebar">
+                <div class="logo">
+                    <h2>Dream Recorder</h2>
+                </div>
+                <nav class="nav-menu">
+                    <button class="nav-btn active" data-section="chat">
+                        <span class="nav-icon">💭</span>
+                        <span>梦境对话</span>
+                    </button>
+                    <button class="nav-btn" data-section="dreams">
+                        <span class="nav-icon">📖</span>
+                        <span>我的梦境</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="main-content">
+                <div id="chat-section" class="content-section active">
+                    <div class="chat-container">
+                        <div id="chat-messages" class="chat-messages">
+                            <div class="message assistant-message">
+                                <div class="message-avatar">🌙</div>
+                                <div class="message-content">
+                                    您好！我是您的梦境引导师。请告诉我您最近做了什么梦，即使是模糊的片段也可以。让我们一起探索您潜意识的世界。
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-container">
+                            <textarea id="chat-input" placeholder="描述您的梦境..." rows="3"></textarea>
+                            <div class="input-controls">
+                                <button id="send-message" class="btn-send">发送</button>
+                                <button id="generate-image" class="btn-secondary" disabled>生成图片</button>
+                                <button id="clear-conversation" class="btn-secondary" style="background: rgba(255,100,100,0.2); color: #ff6b6b; border-color: rgba(255,100,100,0.3);">开始新梦境</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="dreams-section" class="content-section">
+                    <div class="dreams-header">
+                        <h2>我的梦境日记</h2>
+                        <div class="header-controls">
+                            <div class="calendar-wrapper">
+                                <button id="calendar-trigger" class="calendar-trigger">
+                                    <span id="calendar-display">选择日期</span>
+                                    <span class="calendar-icon">📅</span>
+                                </button>
+                                <div id="calendar-dropdown" class="calendar-dropdown">
+                                    <div class="calendar-header">
+                                        <button id="prev-month" class="calendar-nav">‹</button>
+                                        <div id="calendar-month-year" class="calendar-month-year"></div>
+                                        <button id="next-month" class="calendar-nav">›</button>
+                                    </div>
+                                    <div class="calendar-weekdays">
+                                        <div>日</div>
+                                        <div>一</div>
+                                        <div>二</div>
+                                        <div>三</div>
+                                        <div>四</div>
+                                        <div>五</div>
+                                        <div>六</div>
+                                    </div>
+                                    <div id="calendar-days" class="calendar-days"></div>
+                                </div>
+                            </div>
+                            <button id="refresh-dreams" class="btn-secondary">刷新</button>
+                        </div>
+                    </div>
+                    <div id="dreams-list" class="dreams-list">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="image-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>生成的梦境图像</h2>
+            <div id="modal-image-container" style="width: 500px; height: 400px; background: rgba(0,0,0,0.3); border-radius: 8px; overflow: hidden;"></div>
+            <div class="modal-actions">
+                <button id="save-dream" class="btn-primary">保存到日记</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
